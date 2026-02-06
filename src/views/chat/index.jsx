@@ -2,12 +2,14 @@
  * @Author: songyanan
  * @Date: 2026-01-15 15:48:37
  * @LastEditors: songyanan
- * @LastEditTime: 2026-02-05 10:00:04
+ * @LastEditTime: 2026-02-06 16:32:56
  * @Description: 文字聊天组件
  */
 import { useState, useRef, useEffect } from "react";
-import { sendMessage } from "@/api/chat";
+import { sendMessage } from "@/api/rag-chat";
 import "./index.scss";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 function Chat() {
   const [messages, setMessages] = useState([]);
@@ -37,24 +39,19 @@ function Chat() {
         const payload = res.data;
         let replyText = "";
 
-        // 如果后端已返回简化格式，直接使用 content
         if (payload && typeof payload.content === "string") {
           replyText = payload.content;
         }
-
         if (payload.choices && payload.choices[0]) {
           replyText =
             payload.choices[0].message?.content ||
             payload.choices[0].text ||
             "";
         }
-
-        // 数据接口处理
         if (!replyText) {
           if (payload.result) {
             if (typeof payload.result === "string") replyText = payload.result;
             else if (Array.isArray(payload.result)) {
-              // 尝试多层提取
               const first = payload.result[0];
               if (typeof first === "string") replyText = first;
               else
@@ -64,18 +61,14 @@ function Chat() {
             }
           }
         }
-
         if (!replyText && payload.output && Array.isArray(payload.output)) {
           const out = payload.output[0];
           replyText = out?.content?.[0]?.text || out?.text || "";
         }
-
         if (!replyText) {
           replyText =
             payload.data?.[0]?.text || payload.message || payload.answer || "";
         }
-
-        // 最终兜底显示完整响应的简短字符串
         if (!replyText) replyText = JSON.stringify(payload).slice(0, 1000);
 
         const tryParseJsonContent = (text) => {
@@ -91,7 +84,6 @@ function Chat() {
 
         const parsed = tryParseJsonContent(replyText);
         if (parsed) {
-          // 从解析后的对象中提取可能的文本字段
           const extractFromParsed = (p) => {
             if (!p) return null;
             if (typeof p === "string") return p;
@@ -119,7 +111,6 @@ function Chat() {
             }
             return null;
           };
-
           const inner = extractFromParsed(parsed);
           if (inner) replyText = inner;
           else replyText = JSON.stringify(parsed).slice(0, 1000);
@@ -153,7 +144,15 @@ function Chat() {
         )}
         {messages.map((msg, index) => (
           <div key={index} className={`message-item ${msg.role}`}>
-            <div className="message-bubble">{msg.content}</div>
+            <div className="message-bubble">
+              {msg.role === "assistant" ? (
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {msg.content}
+                </ReactMarkdown>
+              ) : (
+                msg.content
+              )}
+            </div>
           </div>
         ))}
         {loading && (
