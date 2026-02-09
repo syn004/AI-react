@@ -13,7 +13,6 @@
     "@vladmandic/human": "^3.3.6",
     "axios": "^1.13.2",
     "html5-qrcode": "^2.3.8",
-    "jsqr": "^1.4.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-icons": "^5.5.0",

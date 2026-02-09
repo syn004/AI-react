@@ -2,7 +2,7 @@
  * @Author: songyanan
  * @Date: 2026-01-15 15:58:29
  * @LastEditors: songyanan
- * @LastEditTime: 2026-01-29 14:10:13
+ * @LastEditTime: 2026-02-09 15:36:44
  * @Description: 请求封装
  */
 import axios from "axios";
@@ -10,7 +10,7 @@ import axios from "axios";
 // 创建 axios 实例
 const service = axios.create({
   baseURL: "/",
-  timeout: 50000,
+  timeout: 1200000,
 });
 
 // 请求拦截器

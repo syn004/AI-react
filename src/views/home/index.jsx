@@ -2,7 +2,7 @@
  * @Author: songyanan
  * @Date: 2026-01-15 16:20:51
  * @LastEditors: songyanan
- * @LastEditTime: 2026-02-06 16:27:55
+ * @LastEditTime: 2026-02-09 16:30:11
  * @Description: 入口
  */
 import { Link } from "react-router-dom";
@@ -14,12 +14,13 @@ export default function Home() {
   const buildData = async () => {
     try {
       const res = await buildRobotData();
+      console.log("构建知识库结果:", res);
       if (res && res.code === 200) {
-        alert(`${res.message || "构建知识库成功"}`);
+        alert(`${res.message}`);
         return;
       }
     } catch (error) {
-      alert("构建知识库失败");
+      alert(error);
     }
   };
 
