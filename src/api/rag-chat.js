@@ -2,7 +2,7 @@
  * @Author: songyanan
  * @Date: 2026-02-06 16:14:38
  * @LastEditors: songyanan
- * @LastEditTime: 2026-02-06 16:28:50
+ * @LastEditTime: 2026-02-11 10:09:54
  * @Description: 向量数据
  */
 import request from "../utils/request";
@@ -24,5 +24,17 @@ export function buildRobotData() {
     url: "/agent/rebuild",
     method: "post",
     baseURL: "/robot",
+  });
+}
+
+// 上传文件到知识库
+export function uploadFileToKB(formData) {
+  return request({
+    url: "/robot/agent/upload",
+    method: "post",
+    data: formData,
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
   });
 }

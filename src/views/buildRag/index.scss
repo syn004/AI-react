@@ -1,0 +1,136 @@
+.build-rag-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f5f7fa;
+  padding: 20px;
+
+  .upload-card {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+
+    h1 {
+      margin: 0 0 10px;
+      color: #333;
+      font-size: 24px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: #444;
+      }
+
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+
+        &:focus {
+          border-color: #409eff;
+        }
+      }
+    }
+
+    .upload-area {
+      margin-bottom: 20px;
+
+      input[type="file"] {
+        display: none;
+      }
+
+      .file-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed #dcdfe6;
+        border-radius: 8px;
+        padding: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: #909399;
+
+        &:hover {
+          border-color: #409eff;
+          color: #409eff;
+          background-color: #f0f9eb;
+        }
+
+        &.has-file {
+          border-color: #67c23a;
+          background-color: #f0f9eb;
+          color: #67c23a;
+        }
+
+        .icon {
+          font-size: 32px;
+          margin-bottom: 10px;
+        }
+
+        .filename {
+          font-weight: bold;
+          word-break: break-all;
+        }
+      }
+    }
+
+    .status-msg {
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+
+      &.success {
+        background-color: #f0f9eb;
+        color: #67c23a;
+      }
+
+      &.error {
+        background-color: #fef0f0;
+        color: #f56c6c;
+      }
+    }
+
+    .upload-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #409eff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+
+      &:hover {
+        background-color: #66b1ff;
+      }
+
+      &:disabled {
+        background-color: #a0cfff;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
