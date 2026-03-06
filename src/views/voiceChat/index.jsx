@@ -158,8 +158,15 @@ export default function VoiceChat() {
     ) {
       return;
     }
+    const wsProtocol =
+      window.location.protocol === "https:" ? "wss://" : "ws://";
+    const wsHost = window.location.host; // 会自动获取用户访问的域名或 IP
 
-    const wsUrl = `ws://127.0.0.1:3000`;
+    const isProduction = import.meta.env.MODE === "production";
+
+    const wsUrl = isProduction
+      ? `${wsProtocol}${wsHost}/ws`
+      : "ws://127.0.0.1:3000/ws";
     console.log("🔌 连接 WebSocket...");
     const socket = new WebSocket(wsUrl);
     socket.binaryType = "arraybuffer";
