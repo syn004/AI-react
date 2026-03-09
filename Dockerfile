@@ -1,5 +1,5 @@
 # 构建 React 产物
-FROM node:18 AS builder
+FROM node:18-alpine AS builder
 WORKDIR /app
 
 # 只复制 package.json，故意丢弃 package-lock.json
