@@ -2,8 +2,12 @@
 FROM node:18-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
-# 强制安装包含 vite 在内的所有依赖
-RUN npm config set registry https://registry.npmmirror.com && npm install --include=dev
+
+# 强制清空 npm 内部的坏缓存: 解决docker build 时 npm install 失败的问题
+RUN npm cache clean --force
+
+RUN npm install --registry=https://registry.npmmirror.com
+
 COPY . .
 RUN npm run build
 
