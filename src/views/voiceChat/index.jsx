@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./index.scss";
-import ModernVision from "@/views/VisionScanner/index.jsx";
+import ModernVision from "@/views/visionScanner/index.jsx";
 import { queryProductInfo } from "@/api/product";
 import { getSpeechAudio } from "@/api/chat";
 
