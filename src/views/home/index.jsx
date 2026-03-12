@@ -2,7 +2,7 @@
  * @Author: songyanan
  * @Date: 2026-01-15 16:20:51
  * @LastEditors: songyanan
- * @LastEditTime: 2026-02-11 15:41:26
+ * @LastEditTime: 2026-03-12 15:13:29
  * @Description: 入口
  */
 import { Link } from "react-router-dom";
@@ -11,7 +11,7 @@ import "./index.scss";
 export default function Home() {
   return (
     <div className="home-container">
-      <h1>一物一码AI机器人</h1>
+      <h1>小仁AI助理</h1>
       <div className="entry-list">
         <Link to="/buildRag" className="entry-card">
           <h2>创建知识库</h2>
