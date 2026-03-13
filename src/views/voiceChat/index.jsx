@@ -553,7 +553,7 @@ export default function VoiceChat() {
    */
   const startWakeWordDetection = async () => {
     setSystemState("listening_wake");
-    setTempText("正在监听唤醒词：小宋小宋...");
+    setTempText("正在监听唤醒词：小仁小仁...");
     await startRecordingInternal("wake_word");
   };
 
@@ -967,7 +967,7 @@ export default function VoiceChat() {
           )}
           <div className="btn-label">
             {systemState === "listening_wake"
-              ? "呼叫'小宋小宋'"
+              ? "呼叫'小仁小仁'"
               : systemState === "listening_user"
                 ? "正在听... (检测到静音自动发送)"
                 : systemState === "playing_audio"
